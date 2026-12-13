@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Pemilik Toko | MatchaMosphere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-body">
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo">
+                <img src="img/logo-matchamosphere.png" alt="Logo MatchaMosphere" class="brand-logo-img">
+                <div>
+                    <span class="brand-title">MatchaMosphere</span>
+                    <span class="brand-sub">OWNER &amp; CASHIER DASHBOARD</span>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn-outline">Lihat Web Toko</a>
+                <button id="adminLogoutBtn" class="btn-small" style="display:none; background-color: var(--dusty-mauve);">Keluar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LOGIN ADMIN -->
+    <section id="adminLoginSection" class="admin-login-wrap">
+        <div class="admin-login-card">
+            <span class="section-tag">AREA PEMILIK TOKO</span>
+            <h2 class="section-title">Login Dashboard</h2>
+            <p class="admin-login-sub">Masuk untuk memantau pesanan masuk &amp; memverifikasi pembayaran QRIS GoPay Merchant.</p>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminEmail">Email Admin *</label>
+                    <input type="email" id="adminEmail" placeholder="admin@matchamosphere.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password *</label>
+                    <input type="password" id="adminPassword" placeholder="Masukkan password" required>
+                </div>
+                <p id="adminLoginError" class="admin-error-msg"></p>
+                <button type="submit" class="btn-primary full-width">Masuk Dashboard</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DASHBOARD PESANAN -->
+    <main id="adminDashboardSection" class="container admin-dashboard" style="display: none;">
+        <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+                <span>Menunggu Verifikasi QRIS</span>
+                <strong id="statPending">0</strong>
+            </div>
+            <div class="admin-stat-card">
+                <span>Sedang Diproses Dapur</span>
+                <strong id="statProcess">0</strong>
+            </div>
+            <div class="admin-stat-card">
+                <span>Pesanan Selesai</span>
+                <strong id="statDone">0</strong>
+            </div>
+            <div class="admin-stat-card highlight-stat">
+                <span>Total Omzet Lunas</span>
+                <strong id="statRevenue">Rp 0</strong>
+            </div>
+        </div>
+
+        <div class="admin-toolbar">
+            <div>
+                <h2 class="section-title">Daftar Pesanan Masuk</h2>
+                <p class="section-desc">Otomatis diperbarui setiap 4 detik. Pastikan notifikasi GoPay Merchant sudah masuk sebelum klik Konfirmasi Lunas.</p>
+            </div>
+            <button id="refreshOrdersBtn" class="btn-outline">Refresh Data</button>
+        </div>
+
+        <div id="adminOrdersList" class="admin-orders-list"></div>
+    </main>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
