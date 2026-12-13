@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatchaMosphere | The Green Ritual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo">
+                <img src="img/logo-matchamosphere.png" alt="Logo MatchaMosphere" class="brand-logo-img">
+                <div>
+                    <span class="brand-title">MatchaMosphere</span>
+                    <span class="brand-sub">SINCE 2026 • AUTHENTIC MATCHA</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-item active">Home</a>
+                <a href="#shop" class="nav-item">Shop</a>
+                <a href="#product" class="nav-item">Product</a>
+                <a href="#about" class="nav-item">About us</a>
+                <a href="#contact" class="nav-item">Contact us</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="cart-btn" id="openCartBtn" aria-label="Buka Keranjang">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="8" cy="21" r="1"/>
+                        <circle cx="19" cy="21" r="1"/>
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12"/>
+                        <line x1="4" x2="20" y1="6" y2="6"/>
+                        <line x1="4" x2="20" y1="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section scroll-section">
+        <div class="matcha-foam-bubbles" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="container hero-grid">
+            <div class="hero-text reveal-on-scroll">
+                <p class="hero-kicker">THE GREEN RITUAL</p>
+                <h1 class="hero-title">Whisked to perfection</h1>
+                <p class="hero-subtitle">
+                    Freshly whisked from pure Japanese matcha leaves - rich in flavor for your cravings
+                </p>
+                <a href="#shop" class="btn-primary">Shop Now</a>
+            </div>
+
+            <div class="hero-visual reveal-on-scroll">
+                <div class="matcha-wave-wrapper">
+                    <div class="wave-blob blob-1"></div>
+                    <div class="wave-blob blob-2"></div>
+                    <img src="img/hero-matcha.jpg" 
+                         alt="MatchaMosphere Signature Whisked Matcha" 
+                         class="hero-img floating-anim">
+                </div>
+            </div>
+        </div>
+
+        <div class="matcha-bg-waves" aria-hidden="true">
+            <svg class="wave-svg wave-back" viewBox="0 0 1440 160" preserveAspectRatio="none">
+                <path d="M0,64 C240,130 480,10 720,64 C960,118 1200,10 1440,64 L1440,160 L0,160 Z"></path>
+            </svg>
+            <svg class="wave-svg wave-mid" viewBox="0 0 1440 160" preserveAspectRatio="none">
+                <path d="M0,96 C320,20 560,145 880,85 C1140,35 1300,115 1440,80 L1440,160 L0,160 Z"></path>
+            </svg>
+            <svg class="wave-svg wave-front" viewBox="0 0 1440 160" preserveAspectRatio="none">
+                <path d="M0,110 C280,155 540,55 820,105 C1080,150 1280,75 1440,110 L1440,160 L0,160 Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="features-bar reveal-on-scroll">
+        <div class="container features-grid-three">
+            <div class="feature-item">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 20h10"/>
+                        <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+                        <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+                        <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4>Natural Ingredients</h4>
+                    <p>Fresh &amp; Delight</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4>Secure Payment</h4>
+                    <p>100% Secured</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4>24/7 Support</h4>
+                    <p>We're here to help</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="below-features-canvas">
+        <div class="water-bubbles-bg" aria-hidden="true">
+            <span class="wb wb-1"></span>
+            <span class="wb wb-2"></span>
+            <span class="wb wb-3"></span>
+            <span class="wb wb-4"></span>
+            <span class="wb wb-5"></span>
+            <span class="wb wb-6"></span>
+            <span class="wb wb-7"></span>
+            <span class="wb wb-8"></span>
+            <span class="wb wb-9"></span>
+            <span class="wb wb-10"></span>
+            <span class="wb wb-11"></span>
+            <span class="wb wb-12"></span>
+            <span class="wb wb-13"></span>
+            <span class="wb wb-14"></span>
+            <span class="wb wb-15"></span>
+            <span class="wb wb-16"></span>
+            <span class="wb wb-17"></span>
+            <span class="wb wb-18"></span>
+        </div>
+
+        <section class="category-highlights reveal-on-scroll">
+            <div class="container highlight-grid">
+                <div class="highlight-card blush-card">
+                    <div class="highlight-content">
+                        <h3>Signature Beverages</h3>
+                        <p>Paduan matcha murni dengan susu creamy, ube, hingga stroberi segar.</p>
+                        <a href="#shop" onclick="filterMenu('beverage')" class="btn-small">Lihat Minuman</a>
+                    </div>
+                    <img src="img/beverage.jpg" alt="Beverage">
+                </div>
+
+                <div class="highlight-card sage-card">
+                    <div class="highlight-content">
+                        <h3>Artisanal Sweets &amp; Icey</h3>
+                        <p>Dessert lembut dari cheesecake, mochi, hingga soft serve ice cream.</p>
+                        <a href="#shop" onclick="filterMenu('sweets')" class="btn-small">Lihat Dessert</a>
+                    </div>
+                    <img src="img/sweets.jpg" alt="Sweets">
+                </div>
+            </div>
+        </section>
+
+        <section class="bestsellers-section reveal-on-scroll">
+            <div class="container">
+                <div class="section-header-row bestseller-header-styled">
+                    <div class="bestseller-title-wrap">
+                        <h2 class="section-title">Best Sellers</h2>
+                        <span class="title-accent-line" aria-hidden="true">
+                            <span class="line-runner"></span>
+                        </span>
+                    </div>
+                    <a href="#shop" class="btn-outline">View All Menu</a>
+                </div>
+
+                <div class="products-grid" id="bestSellersGrid"></div>
+            </div>
+        </section>
+
+        <section id="shop" class="shop-section scroll-section reveal-on-scroll">
+            <div class="container">
+                <div class="section-center-header">
+                    <span class="section-tag">OUR CURATED MENU</span>
+                    <h2 class="section-title">MatchaMosphere Menu</h2>
+                    <p class="section-desc">Pilih kategori dan kustomisasi tingkat kemanisan, es, serta topping favoritmu.</p>
+                </div>
+
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">Semua Menu</button>
+                    <button class="tab-btn" data-category="beverage">Beverage</button>
+                    <button class="tab-btn" data-category="sweets">Sweets</button>
+                    <button class="tab-btn" data-category="icey">Icey</button>
+                </div>
+
+                <div class="products-grid" id="fullMenuGrid"></div>
+            </div>
+        </section>
+
+        <section id="product" class="product-story-section scroll-section reveal-on-scroll">
+            <div class="container product-story-grid">
+                <div class="story-image-box">
+                    <img src="img/marukyu-matcha.jpg" 
+                         alt="Marukyu Koyamaen Ceremonial Grade Matcha">
+                    <div class="origin-badge">
+                        <span>UJI, KYOTO • JAPAN</span>
+                    </div>
+                </div>
+
+                <div class="story-content">
+                    <span class="section-tag">OUR FINEST INGREDIENT</span>
+                    <h2 class="section-title">Ceremonial Grade Matcha</h2>
+                    <h3 class="brand-highlight">Marukyu Koyamaen</h3>
+                    <p class="story-quote">
+                        "High quality Japanese local powdered green tea made from young, shade grown leaves from the first spring harvest."
+                    </p>
+                    <p class="story-detail">
+                        Setiap cangkir di MatchaMosphere diracik menggunakan bubuk matcha autentik dari <strong>Marukyu Koyamaen</strong>. Daun teh pilihan diteduhkan sebelum panen musim semi pertama untuk menghasilkan warna hijau giok yang pekat, aroma umami yang lembut, dan rasa manis alami tanpa rasa pahit yang tajam.
+                    </p>
+                    <div class="grade-specs">
+                        <div class="spec-box">
+                            <strong>First Harvest</strong>
+                            <span>Petikan pucuk daun pertama</span>
+                        </div>
+                        <div class="spec-box">
+                            <strong>Shade-Grown</strong>
+                            <span>Kaya klorofil &amp; L-Theanine</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section scroll-section reveal-on-scroll">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-info">
+                        <span class="section-tag">VISIT &amp; CONNECT</span>
+                        <h2 class="section-title">About MatchaMosphere</h2>
+                        <p class="about-desc">
+                            Ruang ketenangan bagi para pencinta matcha autentik di jantung Kota Bandung. Nikmati pengalaman minum teh Jepang modern dengan kualitas bahan terbaik.
+                        </p>
+
+                        <div class="blush-contact-stack">
+                            <a href="tel:+6287873808585" class="blush-contact-card scroll-section" id="contact">
+                                <div class="card-svg-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div class="card-text-group">
+                                    <span class="card-label">WhatsApp / Telepon</span>
+                                    <strong class="card-value">+62-878-7380-8585</strong>
+                                </div>
+                            </a>
+
+                            <a href="mailto:matchamosphere@gmail.com" class="blush-contact-card">
+                                <div class="card-svg-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="20" height="16" x="2" y="4" rx="2"/>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                    </svg>
+                                </div>
+                                <div class="card-text-group">
+                                    <span class="card-label">Email</span>
+                                    <strong class="card-value">matchamosphere@gmail.com</strong>
+                                </div>
+                            </a>
+
+                            <a href="https://www.instagram.com/matchamosphere" target="_blank" rel="noopener noreferrer" class="blush-contact-card">
+                                <div class="card-svg-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                                    </svg>
+                                </div>
+                                <div class="card-text-group">
+                                    <span class="card-label">Instagram</span>
+                                    <strong class="card-value">@matchamosphere</strong>
+                                </div>
+                            </a>
+
+                            <a href="https://www.tiktok.com/@matchamosphere" target="_blank" rel="noopener noreferrer" class="blush-contact-card">
+                                <div class="card-svg-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                                    </svg>
+                                </div>
+                                <div class="card-text-group">
+                                    <span class="card-label">TikTok</span>
+                                    <strong class="card-value">@matchamosphere</strong>
+                                </div>
+                            </a>
+
+                            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="blush-contact-card">
+                                <div class="card-svg-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                    </svg>
+                                </div>
+                                <div class="card-text-group">
+                                    <span class="card-label">Facebook</span>
+                                    <strong class="card-value">MatchaMosphere</strong>
+                                </div>
+                            </a>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query=Bandung,+Jawa+Barat" target="_blank" rel="noopener noreferrer" class="blush-contact-card">
+                                <div class="card-svg-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div class="card-text-group">
+                                    <span class="card-label">Lokasi Kedai</span>
+                                    <strong class="card-value">Kota Bandung, Jawa Barat</strong>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="maps-container">
+                        <div class="map-frame-wrapper">
+                            <iframe 
+                                src="https://maps.google.com/maps?q=Bandung,%20Jawa%20Barat&t=&z=12&ie=UTF8&iwloc=&output=embed" 
+                                width="100%" 
+                                height="430" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Bandung,+Jawa%20Barat" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="btn-maps-direct">
+                            Buka Lokasi Toko di Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo-row">
+                    <img src="img/logo-matchamosphere.png" alt="Logo MatchaMosphere" class="footer-logo-img">
+                    <h3>MatchaMosphere</h3>
+                </div>
+                <p>Whisked to perfection. Ceremonial grade matcha experience in Bandung, West Java.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <a href="#home">Home</a>
+                <a href="#shop">Shop Menu</a>
+                <a href="#product">Our Matcha</a>
+                <a href="#about">About Us</a>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Us</h4>
+                <p>Telepon: +62 878 7380 8585</p>
+                <p>Email: matchamosphere@gmail.com</p>
+                <p>Bandung, Jawa Barat</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MatchaMosphere. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="addedToast" class="added-toast" role="status" aria-live="polite">
+        <div class="toast-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </div>
+        <div class="toast-text">
+            <strong>Berhasil Masuk Keranjang!</strong>
+            <span id="toastProductMsg">Menu telah ditambahkan. Klik ikon keranjang di atas untuk bayar.</span>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeCustomModal">&times;</button>
+            <div class="modal-product-header">
+                <img id="modalItemImg" src="" alt="Product">
+                <div>
+                    <span class="modal-cat-badge" id="modalItemCat">BEVERAGE</span>
+                    <h3 id="modalItemName">Matcha Latte</h3>
+                    <p class="modal-price" id="modalItemBasePrice">Rp 65.000</p>
+                </div>
+            </div>
+
+            <form id="customOrderForm" autocomplete="off">
+                <div id="beverageOptions">
+                    <div class="option-group">
+                        <label class="option-title">Tingkat Kemanisan (Sugar Level) *</label>
+                        <div class="radio-grid">
+                            <label class="radio-card">
+                                <input type="radio" name="sugar" value="Normal Sugar" checked>
+                                <span>Normal Sugar</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="sugar" value="Less Sugar">
+                                <span>Less Sugar</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label class="option-title">Tingkat Es (Ice Level) *</label>
+                        <div class="radio-grid">
+                            <label class="radio-card">
+                                <input type="radio" name="ice" value="Normal Ice" checked>
+                                <span>Normal Ice</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="ice" value="Less Ice">
+                                <span>Less Ice</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label class="option-title">Additional Toppings</label>
+                        <div class="checkbox-grid">
+                            <label class="check-card">
+                                <input type="checkbox" name="topping" value="Boba" data-price="8000">
+                                <span>Boba (+Rp 8.000)</span>
+                            </label>
+                            <label class="check-card">
+                                <input type="checkbox" name="topping" value="Jelly" data-price="6000">
+                                <span>Jelly (+Rp 6.000)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qty-control-row">
+                    <span>Jumlah Pesanan:</span>
+                    <div class="qty-buttons">
+                        <button type="button" id="decreaseQty">-</button>
+                        <span id="modalQty">1</span>
+                        <button type="button" id="increaseQty">+</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">
+                    Add to Cart - <span id="modalTotalBtn">Rp 65.000</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <div class="cart-header-title">
+                    <span class="cart-header-pill">CART</span>
+                    <h3>Keranjang Pesanan</h3>
+                </div>
+                <button class="close-cart" id="closeCartBtn" aria-label="Tutup Keranjang">&times;</button>
+            </div>
+
+            <div class="cart-body" id="cartBodyContainer">
+                <div id="cartItemsContainer" class="cart-items-list"></div>
+
+                <form id="checkoutForm" class="checkout-section" style="display: none;" autocomplete="off">
+                    <hr class="divider">
+                    <h4>Tipe Layanan *</h4>
+                    <div class="order-type-selector">
+                        <label class="order-type-pill">
+                            <input type="radio" name="orderType" value="Dine In" checked>
+                            <span>Dine In</span>
+                        </label>
+                        <label class="order-type-pill">
+                            <input type="radio" name="orderType" value="Pick Up">
+                            <span>Pick Up</span>
+                        </label>
+                    </div>
+
+                    <h4>Informasi Pelanggan</h4>
+                    
+                    <div class="form-group" id="tableNumberGroup">
+                        <label for="tableNumber">Nomor Meja *</label>
+                        <input type="text" 
+                               id="tableNumber" 
+                               name="mm_table_no"
+                               inputmode="numeric" 
+                               maxlength="3" 
+                               autocomplete="new-password"
+                               placeholder="Contoh: 12" 
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerName">Nama Pembeli *</label>
+                        <input type="text" 
+                               id="customerName" 
+                               name="mm_cust_name"
+                               maxlength="15" 
+                               autocomplete="off"
+                               placeholder="Masukkan nama pembeli" 
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Nomor Telepon / WhatsApp *</label>
+                        <input type="tel" 
+                               id="customerPhone" 
+                               name="mm_phone_id"
+                               inputmode="numeric" 
+                               maxlength="15" 
+                               autocomplete="new-password"
+                               placeholder="Contoh: 081234567890" 
+                               required>
+                    </div>
+
+                    <h4>Metode Pembayaran</h4>
+                    <div class="single-payment-header">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="5" height="5" x="3" y="3" rx="1"/>
+                            <rect width="5" height="5" x="16" y="3" rx="1"/>
+                            <rect width="5" height="5" x="3" y="16" rx="1"/>
+                            <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
+                            <path d="M21 21v.01"/>
+                            <path d="M12 7v3a2 2 0 0 1-2 2H7"/>
+                            <path d="M3 12h.01"/>
+                            <path d="M12 3h.01"/>
+                            <path d="M12 16v.01"/>
+                            <path d="M16 12h1"/>
+                            <path d="M21 12v.01"/>
+                            <path d="M12 21v-1"/>
+                        </svg>
+                        <span>QRIS (Instant Payment)</span>
+                    </div>
+
+                    <div id="qrisPreviewBox" class="payment-detail-box">
+                        <p class="pay-instruction">Scan kode QRIS di bawah ini untuk menyelesaikan pembayaran:</p>
+                        <img src="img/qris-matchamosphere.jpg.jpeg" 
+                             alt="QRIS MatchaMosphere" class="qris-img">
+                        <span class="qris-merchant">NMID: KEYZIA SYAKISA</span>
+                    </div>
+
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Total Pembayaran</span>
+                            <strong id="cartTotalPrice">Rp 0</strong>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">Konfirmasi &amp; Bayar Sekarang</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MENUNGGU VERIFIKASI PEMBAYARAN QRIS (TERKUNCI SAMPAI LUNAS) -->
+    <div class="modal-overlay" id="waitingPaymentModal">
+        <div class="modal-box receipt-box">
+            <div class="rating-modal-badge">MENUNGGU PEMBAYARAN QRIS</div>
+            <h3>Scan &amp; Bayar Sekarang</h3>
+            <p class="receipt-sub">Silakan transfer sesuai nominal di bawah ke QRIS GoPay Merchant. Struk akan terbuka otomatis setelah pembayaran masuk.</p>
+
+            <div class="payment-detail-box" style="margin-top: 14px;">
+                <p style="font-size: 0.85rem; color: var(--text-muted);">ID Pesanan: <strong id="waitOrderId">-</strong></p>
+                <p style="font-size: 1.25rem; font-weight: 700; color: var(--moss-green); margin: 6px 0;" id="waitOrderTotal">Rp 0</p>
+                <img src="img/qris-matchamosphere.jpg.jpeg" alt="QRIS MatchaMosphere" class="qris-img">
+                <span class="qris-merchant">NMID: KEYZIA SYAKISA</span>
+            </div>
+
+            <div class="waiting-pulse-bar">
+                <span class="pulse-dot"></span>
+                <span id="waitingStatusText">Menunggu konfirmasi pembayaran masuk ke sistem QRIS...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: STRUK TRANSAKSI -->
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal-box receipt-box">
+            <div class="receipt-icon">
+                <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </div>
+            <h3>Pesanan Diterima!</h3>
+            <p class="receipt-sub">Terima kasih telah memesan di MatchaMosphere.</p>
+            <div id="receiptDetails" class="receipt-details"></div>
+            <button class="btn-primary full-width" onclick="finishReceiptAndOpenRating()">Selesai</button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PENILAIAN MENU (MUNCUL SETELAH TRANSAKSI SELESAI) -->
+    <div class="modal-overlay" id="ratingModal">
+        <div class="modal-box receipt-box">
+            <div class="rating-modal-badge">★ PENILAIAN PELANGGAN</div>
+            <h3>Bagaimana Rasa Pesananmu?</h3>
+            <p class="receipt-sub">Beri bintang untuk menu yang baru saja kamu nikmati di MatchaMosphere.</p>
+
+            <div id="postPurchaseRatingBox" class="post-rating-box"></div>
+
+            <div class="rating-modal-actions">
+                <button type="button" class="btn-outline" onclick="skipRatingModal()">Lewati</button>
+                <button type="button" class="btn-primary" onclick="submitRatingModal()">Kirim Penilaian</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/app.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
