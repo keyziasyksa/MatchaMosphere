@@ -634,8 +634,50 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // FITUR DEVELOPED BY (OVERLAY DARI MENU GARIS TIGA & FOOTER)
+    const devOverlay = document.getElementById("developedByOverlay");
+    const openDevTriggers = [
+        document.getElementById("openDevByNav"),
+        document.getElementById("openDevByFooter")
+    ];
+    const closeDevTriggers = [
+        document.getElementById("closeDevByTopBtn"),
+        document.getElementById("backToHomeFromDev")
+    ];
+
+    openDevTriggers.forEach(trigger => {
+        if (!trigger) return;
+        trigger.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (navLinks) navLinks.classList.remove("show");
+            if (devOverlay) {
+                devOverlay.classList.add("active");
+                document.body.style.overflow = "hidden";
+            }
+        });
+    });
+
+    closeDevTriggers.forEach(trigger => {
+        if (!trigger) return;
+        trigger.addEventListener("click", () => {
+            if (devOverlay) {
+                devOverlay.classList.remove("active");
+                document.body.style.overflow = "";
+            }
+            const homeSec = document.getElementById("home");
+            if (homeSec) homeSec.scrollIntoView({ behavior: "smooth" });
+        });
+    });
+
+    // Tutup menu garis tiga otomatis saat item navigasi lainnya diklik
+    document.querySelectorAll(".nav-links .nav-item:not(#openDevByNav)").forEach(link => {
+        link.addEventListener("click", () => {
+            if (navLinks) navLinks.classList.remove("show");
+        });
+    });
+
     const sections = document.querySelectorAll(".scroll-section");
-    const navItems = document.querySelectorAll(".nav-item");
+    const navItems = document.querySelectorAll(".nav-item:not(#openDevByNav)");
 
     window.addEventListener("scroll", () => {
         let current = "";
