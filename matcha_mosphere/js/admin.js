@@ -1,6 +1,8 @@
 let supabaseClient = null;
 let accessToken = null;
 let pollingTimer = null;
+let isLoadingOrders = false;
+let ordersAbortController = null;
 
 function formatRupiah(angka) {
     return "Rp " + Number(angka || 0).toLocaleString("id-ID");
@@ -16,10 +18,21 @@ function formatWaktu(isoString) {
     });
 }
 
+async function refreshAccessToken() {
+    if (!supabaseClient) return null;
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    accessToken = session?.access_token || null;
+    return accessToken;
+}
+
 async function initSupabase() {
-    const res = await fetch("/api/get-config");
+    const res = await fetch("/api/get-config", { cache: "no-store" });
     const cfg = await res.json();
     supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+        accessToken = session?.access_token || null;
+    });
 
     const { data: { session } } = await supabaseClient.auth.getSession();
     if (session) {
@@ -38,22 +51,69 @@ function showDashboard() {
 }
 
 async function loadOrders() {
-    if (!accessToken) return;
-    const res = await fetch("/api/confirm-payment", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${accessToken}`
-        },
-        body: JSON.stringify({ action: "LIST" })
-    });
+    if (isLoadingOrders) return;
 
-    const data = await res.json();
-    if (!res.ok) return;
+    const token = accessToken || await refreshAccessToken();
+    if (!token) return;
 
-    const orders = data.orders || [];
-    renderStats(orders);
-    renderOrders(orders);
+    const refreshBtn = document.getElementById("refreshOrdersBtn");
+    isLoadingOrders = true;
+    if (refreshBtn) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "Memuat...";
+    }
+
+    ordersAbortController?.abort();
+    ordersAbortController = new AbortController();
+
+    try {
+        let res = await fetch("/api/confirm-payment", {
+            method: "POST",
+            cache: "no-store",
+            signal: ordersAbortController.signal,
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({ action: "LIST" })
+        });
+
+        if (res.status === 401) {
+            const freshToken = await refreshAccessToken();
+            if (freshToken) {
+                res = await fetch("/api/confirm-payment", {
+                    method: "POST",
+                    cache: "no-store",
+                    signal: ordersAbortController.signal,
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${freshToken}`
+                    },
+                    body: JSON.stringify({ action: "LIST" })
+                });
+            }
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+            console.error("Gagal memuat pesanan:", res.status, data.error);
+            return;
+        }
+
+        const orders = data.orders || [];
+        renderStats(orders);
+        renderOrders(orders);
+    } catch (err) {
+        if (err.name !== "AbortError") {
+            console.error("Error loadOrders:", err);
+        }
+    } finally {
+        isLoadingOrders = false;
+        if (refreshBtn) {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = "Refresh Data";
+        }
+    }
 }
 
 function renderStats(orders) {
@@ -136,14 +196,17 @@ function renderOrders(orders) {
 }
 
 async function updateOrderStatus(action, orderId) {
-    await fetch("/api/confirm-payment", {
+    const token = accessToken || await refreshAccessToken();
+    const res = await fetch("/api/confirm-payment", {
         method: "POST",
+        cache: "no-store",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${accessToken}`
+            "Authorization": `Bearer ${token}`
         },
         body: JSON.stringify({ action, orderId })
     });
+    if (!res.ok) return;
     loadOrders();
 }
 
@@ -169,6 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
         await supabaseClient.auth.signOut();
         clearInterval(pollingTimer);
+        ordersAbortController?.abort();
         accessToken = null;
         document.getElementById("adminDashboardSection").style.display = "none";
         document.getElementById("adminLogoutBtn").style.display = "none";
